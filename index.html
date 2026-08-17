@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Morte Celular Programada muda de lado — Relatório gerencial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E7ECE6;
+  --card:#FBFCFA;
+  --ink:#131C18;
+  --ink-soft:#4A5A52;
+  --rule:#C6D0C6;
+  --bio:#1B6B57;        /* biotrófico: tecido vivo mantido */
+  --bio-tint:#DCEAE3;
+  --nec:#A6401A;        /* necrotrófico: lesão necrótica */
+  --nec-tint:#F6E2D6;
+  --halo:#DFA326;       /* halo clorótico */
+  --halo-tint:#FBF0D6;
+  --deep:#0E1A16;
+  --maxw:1080px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Newsreader",Georgia,"Times New Roman",serif;
+  font-size:17.5px;line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 26px}
+h1,h2,h3,h4,.display{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-weight:800;line-height:1.02;letter-spacing:-.02em}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+a{color:var(--bio)}
+:focus-visible{outline:3px solid var(--halo);outline-offset:3px;border-radius:3px}
+
+/* ---------- eyebrow / genotype tag ---------- */
+.eyebrow{
+  font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--ink-soft);display:flex;align-items:center;
+  gap:12px;margin:0 0 14px;flex-wrap:wrap
+}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--ink);display:block;flex:none}
+.gtag{
+  font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;
+  border:1px solid var(--rule);border-radius:999px;padding:3px 10px;background:var(--card);
+  color:var(--ink-soft);white-space:nowrap
+}
+
+/* ---------- HERO ---------- */
+.hero{background:var(--deep);color:#EAF1EC;padding:64px 0 0;position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:2}
+.hero .kicker{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:#8FB3A4;margin:0 0 26px}
+.hero h1{font-size:clamp(38px,7.2vw,80px);margin:0 0 10px;color:#F4F8F4}
+.hero h1 em{font-style:normal;color:var(--halo)}
+.hero .sub{font-size:clamp(18px,2.3vw,23px);max-width:46ch;color:#C3D6CB;font-weight:300;margin:0 0 34px}
+.qbox{
+  border-left:3px solid var(--halo);padding:14px 0 14px 20px;margin:0 0 40px;
+  max-width:60ch;font-size:17px;color:#DCE8DF;font-style:italic
+}
+.qbox span{display:block;font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8FB3A4;margin-top:10px}
+.verdict{
+  background:linear-gradient(180deg,#16261F,#101C17);border:1px solid #294036;border-radius:4px;
+  padding:26px 28px;margin:0 0 0;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center
+}
+.verdict .big{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(44px,8vw,72px);color:var(--nec);line-height:.85;letter-spacing:-.04em}
+.verdict p{margin:0;font-size:17.5px;color:#E2EDE5}
+.verdict strong{color:var(--halo);font-weight:600}
+.hero-strip{display:flex;gap:0;margin-top:44px}
+.hero-strip div{flex:1;height:9px}
+
+/* ---------- SECTIONS ---------- */
+section{padding:66px 0}
+section.tint-bio{background:var(--bio-tint)}
+section.tint-nec{background:var(--nec-tint)}
+section.tint-card{background:var(--card)}
+h2{font-size:clamp(28px,4.4vw,44px);margin:0 0 16px;max-width:22ch}
+h3{font-size:21px;margin:34px 0 10px}
+p{max-width:74ch}
+.lead{font-size:20px;color:var(--ink-soft);max-width:66ch}
+hr.rule{border:0;border-top:1px solid var(--rule);margin:44px 0}
+
+/* ---------- exec summary ---------- */
+.sumgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));gap:2px;background:var(--rule);border:1px solid var(--rule);margin-top:34px}
+.sumgrid .cell{background:var(--card);padding:24px 22px}
+.sumgrid .n{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;color:var(--nec);text-transform:uppercase;margin-bottom:10px;display:block}
+.sumgrid h4{font-size:17px;margin:0 0 8px;letter-spacing:-.01em}
+.sumgrid p{font-size:15.5px;margin:0;color:var(--ink-soft);line-height:1.55}
+
+/* ---------- matrices ---------- */
+.matrixwrap{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:34px}
+@media(max-width:820px){.matrixwrap{grid-template-columns:1fr}}
+.matrix{background:var(--card);border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.matrix .head{padding:18px 20px;border-bottom:1px solid var(--rule)}
+.matrix .head h4{margin:0 0 4px;font-size:18px}
+.matrix .head p{margin:0;font-size:13.5px;color:var(--ink-soft);font-family:"IBM Plex Mono",monospace;letter-spacing:.02em}
+.mtable{width:100%;border-collapse:collapse;font-size:14px}
+.mtable th,.mtable td{border:1px solid var(--rule);padding:12px 10px;text-align:center;vertical-align:middle}
+.mtable th{background:#EFF3EE;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.06em;font-weight:500;color:var(--ink-soft)}
+.mtable td{font-family:"Newsreader",serif}
+.mtable td b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:14px;letter-spacing:-.01em;margin-bottom:2px}
+.res{background:var(--bio-tint);color:var(--bio)}
+.dis{background:var(--nec-tint);color:var(--nec)}
+.mtable td small{font-size:11.5px;opacity:.85;font-family:"IBM Plex Mono",monospace}
+
+/* ---------- figures ---------- */
+figure{margin:38px 0 0;background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:22px}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:13.5px;color:var(--ink-soft);margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);max-width:none}
+figcaption b{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);display:block;margin-bottom:5px;font-weight:500}
+
+/* ---------- cards ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:34px}
+.card{background:var(--card);border:1px solid var(--rule);border-top:4px solid var(--nec);border-radius:3px;padding:22px}
+.card .tag{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--nec);margin-bottom:10px;display:block}
+.card h4{font-size:17.5px;margin:0 0 8px}
+.card p{font-size:15px;margin:0 0 10px;color:var(--ink-soft);line-height:1.55}
+.card .ex{font-size:13.5px;background:var(--halo-tint);border-left:3px solid var(--halo);padding:9px 12px;color:var(--ink);line-height:1.45}
+.card .ex b{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em}
+
+/* ---------- data table ---------- */
+.tablewrap{overflow-x:auto;margin-top:34px;border:1px solid var(--rule);background:var(--card)}
+table.data{width:100%;border-collapse:collapse;font-size:14.5px;min-width:720px}
+table.data th{background:var(--deep);color:#E6EFE8;text-align:left;padding:13px 14px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+table.data td{padding:13px 14px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.45}
+table.data tr:last-child td{border-bottom:0}
+table.data tbody tr:nth-child(even){background:#F3F6F2}
+.pill{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.08em;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.pill.b{background:var(--bio-tint);color:var(--bio)}
+.pill.n{background:var(--nec-tint);color:var(--nec)}
+.pill.h{background:var(--halo-tint);color:#8A6210}
+
+/* ---------- callout ---------- */
+.callout{border:1px solid var(--rule);border-left:5px solid var(--bio);background:var(--card);padding:22px 24px;margin:34px 0 0;border-radius:3px}
+.callout h4{margin:0 0 8px;font-size:18px}
+.callout p{margin:0;font-size:16px;color:var(--ink-soft)}
+.callout.warn{border-left-color:var(--nec)}
+.callout.gold{border-left-color:var(--halo)}
+
+/* ---------- roadmap ---------- */
+.road{margin-top:34px;border-top:1px solid var(--rule)}
+.road .step{display:grid;grid-template-columns:120px 1fr;gap:26px;padding:22px 0;border-bottom:1px solid var(--rule);align-items:start}
+@media(max-width:640px){.road .step{grid-template-columns:1fr;gap:8px}}
+.road .when{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--nec);padding-top:4px}
+.road h4{margin:0 0 6px;font-size:18px}
+.road p{margin:0;font-size:15.5px;color:var(--ink-soft)}
+
+ul.clean{list-style:none;padding:0;margin:18px 0 0;max-width:74ch}
+ul.clean li{padding:9px 0 9px 30px;position:relative;border-bottom:1px solid var(--rule);font-size:16px}
+ul.clean li:last-child{border-bottom:0}
+ul.clean li::before{content:"";position:absolute;left:6px;top:19px;width:8px;height:8px;background:var(--halo);border-radius:50%}
+
+/* ---------- refs ---------- */
+.refs{background:var(--deep);color:#C8D9CD;padding:60px 0}
+.refs h2{color:#F1F6F1}
+.refs ol{font-size:14.5px;line-height:1.55;columns:2;column-gap:44px;padding-left:20px}
+@media(max-width:760px){.refs ol{columns:1}}
+.refs li{margin-bottom:12px;break-inside:avoid}
+.refs em{color:#9FC0AE}
+footer{background:#0A130F;color:#6E8C7C;padding:26px 0;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.06em}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media print{
+  body{background:#fff;font-size:11pt}
+  .hero{background:#0E1A16!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  section{padding:24px 0;break-inside:avoid}
+  figure,.card,.callout{break-inside:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Relatório gerencial · Fitopatologia molecular · Melhoramento genético</p>
+    <h1>A morte celular<br>não muda de forma.<br><em>Muda de lado.</em></h1>
+    <p class="sub">Por que a Resposta de Hipersensibilidade defende a planta contra biotróficos e alimenta o patógeno quando o inimigo é necrotrófico.</p>
+
+    <div class="qbox">
+      “O mecanismo de apoptose ou Morte Celular Programada funciona na Resistência Vertical para biotróficos. E para necrotróficos?”
+      <span>Pergunta orientadora deste relatório</span>
+    </div>
+
+    <div class="verdict">
+      <div class="big">NÃO</div>
+      <p>Contra necrotróficos a Morte Celular Programada <strong>inverte de sinal</strong>: deixa de ser mecanismo de resistência e passa a ser <strong>fator de suscetibilidade</strong>. A resistência vertical continua existindo — mas ela é obtida <strong>não ativando</strong>, <strong>não enxergando</strong> ou <strong>desarmando quimicamente</strong> o gatilho da morte celular, e não disparando-a.</p>
+    </div>
+
+    <div class="hero-strip">
+      <div style="background:#1B6B57"></div>
+      <div style="background:#3E8A6E"></div>
+      <div style="background:#DFA326"></div>
+      <div style="background:#C4661F"></div>
+      <div style="background:#A6401A"></div>
+      <div style="background:#6B2A11"></div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= SUMÁRIO EXECUTIVO ================= -->
+<section class="tint-card">
+  <div class="wrap">
+    <p class="eyebrow">Sumário executivo <span class="gtag">leitura: 3 min</span></p>
+    <h2>Seis conclusões para decisão</h2>
+    <p class="lead">O que muda entre os dois estilos de vida do patógeno não é o repertório de defesa da planta — é o <em>valor</em> que a morte celular tem para o invasor.</p>
+
+    <div class="sumgrid">
+      <div class="cell">
+        <span class="n">Conclusão 01</span>
+        <h4>Biotrófico: matar a célula é vencer</h4>
+        <p>O parasita obrigatório precisa de tecido vivo. A HR sacrifica poucas células, corta o suprimento e o patógeno morre de fome. Modelo gene-a-gene clássico de Flor: R + Avr = incompatibilidade.</p>
+      </div>
+      <div class="cell">
+        <span class="n">Conclusão 02</span>
+        <h4>Necrotrófico: matar a célula é perder</h4>
+        <p>O necrotrófico mata para comer. Ao disparar a MCP, a planta entrega o substrato pronto. A mesma cascata (ROS, vazamento de eletrólitos, colapso vacuolar) vira rota de infecção.</p>
+      </div>
+      <div class="cell">
+        <span class="n">Conclusão 03</span>
+        <h4>O gene R vira gene S</h4>
+        <p>No modelo gene-a-gene invertido (NETS), receptores tipo NBS-LRR reconhecem efetores necrotróficos e disparam MCP. Bioquimicamente é um gene R; funcionalmente é um gene de <em>suscetibilidade</em>.</p>
+      </div>
+      <div class="cell">
+        <span class="n">Conclusão 04</span>
+        <h4>A resistência muda de herança</h4>
+        <p>Contra biotróficos ela é tipicamente dominante (ativação). Contra necrotróficos é recessiva (perda do receptor, <span class="mono">tsn1/tsn1</span>, <span class="mono">ss</span>) ou dominante por detoxificação (<span class="mono">Hm1</span>).</p>
+      </div>
+      <div class="cell">
+        <span class="n">Conclusão 05</span>
+        <h4>Selecionar por HR é contraproducente</h4>
+        <p>Triagem que premia necrose rápida na folha seleciona, sem querer, genótipos <em>mais</em> suscetíveis a necrotróficos. É preciso separar os protocolos de fenotipagem por estilo de vida do patógeno.</p>
+      </div>
+      <div class="cell">
+        <span class="n">Conclusão 06</span>
+        <h4>Retirar S tende a durar mais que empilhar R</h4>
+        <p>O patógeno supera um gene R perdendo o Avr — barato. Já “reinventar” um receptor deletado no hospedeiro não é uma opção evolutiva rápida; a pressão recai sobre trocar de efetor.</p>
+      </div>
+    </div>
+
+    <div class="callout gold">
+      <h4>Nota terminológica que evita mal-entendido gerencial</h4>
+      <p>“Apoptose” em sentido estrito é um fenômeno animal (corpos apoptóticos, fagocitose). Em plantas fala-se em <strong>Morte Celular Programada (MCP)</strong> de tipo vacuolar ou necrótico, executada por proteases vacuolares (VPE), metacaspases e colapso do tonoplasto. Neste relatório MCP e “HR” designam o mesmo evento controlado de suicídio celular — o que importa para a decisão é <em>quem lucra</em> com ele.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARTE 1 — BIOTRÓFICOS ================= -->
+<section class="tint-bio">
+  <div class="wrap">
+    <p class="eyebrow">Parte 1 · A MCP como arma <span class="gtag">R_ × Avr_ → incompatível</span></p>
+    <h2>Contra biotróficos, a morte celular é a defesa</h2>
+    <p class="lead">Harold Flor, trabalhando com <em>Melampsora lini</em> em linho nos anos 1940, estabeleceu a regra: para cada gene de resistência na planta existe um gene de avirulência correspondente no patógeno. A imunidade depende de um evento de reconhecimento.</p>
+
+    <p>Na leitura molecular moderna, os genes <span class="mono">R</span> codificam receptores intracelulares NBS-LRR (NLRs) e os genes <span class="mono">Avr</span> codificam efetores que o patógeno injeta para suprimir a imunidade basal. Quando o NLR detecta o efetor — direta ou indiretamente, como no modelo da Guarda — dispara-se a ETI, com surto oxidativo e HR. O tecido morto isola o parasita obrigatório, que perde acesso a nutrientes de células vivas.</p>
+
+    <p>É por isso que, na matriz de Flor, a resistência é a <strong>exceção</strong>: exige simultaneamente o sinal de alarme (<span class="mono">Avr_</span>) e o detector (<span class="mono">R_</span>). Faltando a chave, o receptor, ou ambos, a planta permanece vulnerável por padrão. É exatamente o caso <span class="mono">avr avr + rr</span>: o patógeno desliga a PTI com seus efetores normais, não expressa a proteína denunciável, a planta não tem receptor, e a segunda camada de defesa nunca é acionada — doença.</p>
+  </div>
+</section>
+
+<!-- ================= AS DUAS MATRIZES ================= -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Figura 1 · O mesmo tabuleiro, o resultado espelhado <span class="gtag">matriz de interação</span></p>
+    <h2>Duas matrizes que se contradizem por dentro</h2>
+    <p class="lead">Compare a célula superior esquerda das duas tabelas. Mesmo reconhecimento, mesma HR — resultados opostos.</p>
+
+    <div class="matrixwrap">
+      <!-- MATRIZ CLÁSSICA -->
+      <div class="matrix">
+        <div class="head" style="border-top:4px solid var(--bio)">
+          <h4>Gene-a-Gene clássico · Biotróficos</h4>
+          <p>reconhecimento → HR → resistência</p>
+        </div>
+        <table class="mtable">
+          <thead>
+            <tr><th style="text-align:left">Genótipo do patógeno</th><th>Hospedeiro <span class="mono">R_</span></th><th>Hospedeiro <span class="mono">rr</span></th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th style="text-align:left">Avirulento <span class="mono">Avr_</span></th>
+              <td class="res"><b>INCOMPATÍVEL</b><small>resistência · HR</small></td>
+              <td class="dis"><b>COMPATÍVEL</b><small>doença</small></td>
+            </tr>
+            <tr>
+              <th style="text-align:left">Virulento <span class="mono">avr avr</span></th>
+              <td class="dis"><b>COMPATÍVEL</b><small>doença</small></td>
+              <td class="dis"><b>COMPATÍVEL</b><small>doença</small></td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="padding:14px 18px;font-size:13.5px;color:var(--ink-soft);background:var(--bio-tint)">
+          <span class="mono" style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--bio)">Regra</span><br>
+          Resistência = 1 de 4 combinações. Ela é a exceção; a doença é o padrão.
+        </div>
+      </div>
+
+      <!-- MATRIZ INVERTIDA -->
+      <div class="matrix">
+        <div class="head" style="border-top:4px solid var(--nec)">
+          <h4>Gene-a-Gene invertido (NETS) · Necrotróficos</h4>
+          <p>reconhecimento → MCP → suscetibilidade</p>
+        </div>
+        <table class="mtable">
+          <thead>
+            <tr><th style="text-align:left">Genótipo do patógeno</th><th>Hospedeiro <span class="mono">S_</span></th><th>Hospedeiro <span class="mono">ss</span></th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th style="text-align:left">Produz efetor <span class="mono">NE+</span></th>
+              <td class="dis"><b>COMPATÍVEL</b><small>doença · MCP explorada</small></td>
+              <td class="res"><b>INCOMPATÍVEL</b><small>resistência · tecido “cego”</small></td>
+            </tr>
+            <tr>
+              <th style="text-align:left">Sem efetor <span class="mono">ne−</span></th>
+              <td class="res"><b>INCOMPATÍVEL</b><small>sem gatilho</small></td>
+              <td class="res"><b>INCOMPATÍVEL</b><small>sem gatilho</small></td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="padding:14px 18px;font-size:13.5px;color:var(--ink-soft);background:var(--nec-tint)">
+          <span class="mono" style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--nec)">Regra invertida</span><br>
+          Doença = 1 de 4 combinações. A doença é a exceção; a resistência é o padrão — desde que o par NE–S não se encontre.
+        </div>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <h4>Leitura gerencial da inversão</h4>
+      <p>Num sistema clássico, o melhorista <em>adiciona</em> um gene raro para escapar do padrão “doença”. Num sistema invertido, ele <em>remove</em> um gene comum para retornar ao padrão “sadio”. São duas engenharias genéticas de sinal contrário dentro do mesmo programa de melhoramento.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SIGNATURE: DÍPTICO ================= -->
+<section class="tint-card">
+  <div class="wrap">
+    <p class="eyebrow">Figura 2 · Elemento-síntese <span class="gtag">a mesma morte, dois destinos</span></p>
+    <h2>A célula que se sacrifica e a célula que é sacrificada</h2>
+    <p class="lead">No centro, o mesmo evento fisiológico: surto de ROS, colapso do tonoplasto, extravasamento do conteúdo celular. À esquerda e à direita, o que esse evento significa para cada patógeno.</p>
+
+    <figure>
+      <svg viewBox="0 0 1000 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama espelhado mostrando a morte celular programada bloqueando um biotrófico à esquerda e alimentando um necrotrófico à direita">
+        <defs>
+          <marker id="arwB" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#1B6B57"/></marker>
+          <marker id="arwN" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#A6401A"/></marker>
+          <radialGradient id="burst" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#DFA326" stop-opacity=".95"/>
+            <stop offset="70%" stop-color="#DFA326" stop-opacity=".25"/>
+            <stop offset="100%" stop-color="#DFA326" stop-opacity="0"/>
+          </radialGradient>
+          <pattern id="hatch" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+            <line x1="0" y1="0" x2="0" y2="6" stroke="#A6401A" stroke-width="2" opacity=".28"/>
+          </pattern>
+        </defs>
+
+        <!-- eixo central -->
+        <line x1="500" y1="18" x2="500" y2="452" stroke="#C6D0C6" stroke-width="1.5" stroke-dasharray="5 6"/>
+        <text x="500" y="14" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" letter-spacing="2" fill="#4A5A52">EIXO DE INVERSÃO</text>
+
+        <!-- CENTRO: célula em MCP -->
+        <circle cx="500" cy="185" r="86" fill="url(#burst)"/>
+        <g>
+          <path d="M452,140 L548,140 L556,196 L520,236 L470,232 L444,190 Z" fill="#F3E6D2" stroke="#8A6210" stroke-width="2.5"/>
+          <path d="M470,152 L530,152 L536,192 L512,220 L480,216 L464,186 Z" fill="#EBD3AE" stroke="#8A6210" stroke-width="1.2" opacity=".8"/>
+          <line x1="452" y1="140" x2="520" y2="236" stroke="#8A6210" stroke-width="1" opacity=".5"/>
+          <line x1="548" y1="140" x2="470" y2="232" stroke="#8A6210" stroke-width="1" opacity=".5"/>
+          <circle cx="497" cy="182" r="13" fill="#8A6210" opacity=".55"/>
+          <g fill="#DFA326">
+            <circle cx="440" cy="128" r="4"/><circle cx="566" cy="134" r="5"/><circle cx="576" cy="200" r="4"/>
+            <circle cx="424" cy="196" r="5"/><circle cx="486" cy="258" r="4"/><circle cx="540" cy="252" r="4.5"/>
+          </g>
+        </g>
+        <text x="500" y="296" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="20" fill="#131C18">MORTE CELULAR PROGRAMADA</text>
+        <text x="500" y="316" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11.5" letter-spacing="1.2" fill="#4A5A52">ROS · COLAPSO DO TONOPLASTO · EXTRAVASAMENTO</text>
+        <text x="500" y="336" text-anchor="middle" font-family="Newsreader,serif" font-style="italic" font-size="14.5" fill="#4A5A52">evento idêntico nos dois lados</text>
+
+        <!-- ESQUERDA: biotrófico -->
+        <rect x="24" y="46" width="352" height="286" rx="4" fill="#DCEAE3" stroke="#1B6B57" stroke-width="1.5"/>
+        <text x="46" y="76" font-family="IBM Plex Mono,monospace" font-size="11" letter-spacing="2.2" fill="#1B6B57">BIOTRÓFICO · PARASITA OBRIGATÓRIO</text>
+        <text x="46" y="108" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="27" fill="#12463A">Precisa de célula viva</text>
+
+        <!-- folha sadia -->
+        <path d="M60,150 C60,150 128,120 178,150 C210,169 200,236 150,254 C104,270 62,226 60,150 Z" fill="#7FBFA4" stroke="#1B6B57" stroke-width="2"/>
+        <path d="M62,152 C110,180 132,214 150,252" stroke="#12463A" stroke-width="2" fill="none"/>
+        <path d="M92,160 L118,186 M118,174 L142,196 M78,182 L104,206" stroke="#12463A" stroke-width="1.2" fill="none" opacity=".7"/>
+        <!-- haustório bloqueado -->
+        <circle cx="196" cy="196" r="15" fill="#F3E6D2" stroke="#8A6210" stroke-width="2"/>
+        <path d="M211,196 L238,196" stroke="#4A5A52" stroke-width="2.5" stroke-dasharray="4 4"/>
+        <g transform="translate(250,182)">
+          <path d="M0,14 C10,2 24,2 34,14" stroke="#4A5A52" stroke-width="2.5" fill="none"/>
+          <circle cx="6" cy="16" r="4" fill="#4A5A52"/><circle cx="17" cy="8" r="4" fill="#4A5A52"/><circle cx="28" cy="16" r="4" fill="#4A5A52"/>
+        </g>
+        <text x="250" y="228" font-family="IBM Plex Mono,monospace" font-size="10.5" letter-spacing="1" fill="#4A5A52">HIFA ISOLADA</text>
+        <text x="250" y="243" font-family="IBM Plex Mono,monospace" font-size="10.5" letter-spacing="1" fill="#4A5A52">SEM NUTRIENTE</text>
+
+        <text x="46" y="290" font-family="Newsreader,serif" font-size="15.5" fill="#12463A">A HR queima a ponte. O patógeno morre de fome.</text>
+        <rect x="46" y="300" width="128" height="22" rx="11" fill="#1B6B57"/>
+        <text x="110" y="315" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" letter-spacing="1.4" fill="#DCEAE3">RESISTÊNCIA</text>
+
+        <!-- seta centro → esquerda -->
+        <path d="M414,185 L392,185" stroke="#1B6B57" stroke-width="3" marker-end="url(#arwB)"/>
+
+        <!-- DIREITA: necrotrófico -->
+        <rect x="624" y="46" width="352" height="286" rx="4" fill="#F6E2D6" stroke="#A6401A" stroke-width="1.5"/>
+        <text x="646" y="76" font-family="IBM Plex Mono,monospace" font-size="11" letter-spacing="2.2" fill="#A6401A">NECROTRÓFICO · MATA PARA COMER</text>
+        <text x="646" y="108" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="27" fill="#7A2F12">Precisa de célula morta</text>
+
+        <!-- folha lesionada -->
+        <path d="M660,150 C660,150 728,120 778,150 C810,169 800,236 750,254 C704,270 662,226 660,150 Z" fill="#B9CBA8" stroke="#6B7A5E" stroke-width="2"/>
+        <ellipse cx="722" cy="188" rx="40" ry="32" fill="#DFA326" opacity=".55"/>
+        <ellipse cx="722" cy="188" rx="27" ry="21" fill="#8A4A20"/>
+        <ellipse cx="722" cy="188" rx="27" ry="21" fill="url(#hatch)"/>
+        <ellipse cx="762" cy="228" rx="19" ry="14" fill="#DFA326" opacity=".5"/>
+        <ellipse cx="762" cy="228" rx="11" ry="8" fill="#8A4A20"/>
+        <path d="M662,152 C710,180 732,214 750,252" stroke="#6B7A5E" stroke-width="2" fill="none"/>
+
+        <!-- hifas se alimentando -->
+        <path d="M796,196 C822,180 836,206 862,190 M796,208 C818,220 840,204 862,216" stroke="#7A2F12" stroke-width="2.5" fill="none"/>
+        <circle cx="866" cy="188" r="5" fill="#7A2F12"/><circle cx="866" cy="218" r="5" fill="#7A2F12"/>
+        <circle cx="884" cy="202" r="7" fill="#7A2F12" opacity=".8"/>
+        <text x="800" y="248" font-family="IBM Plex Mono,monospace" font-size="10.5" letter-spacing="1" fill="#7A2F12">COLONIZAÇÃO</text>
+        <text x="800" y="263" font-family="IBM Plex Mono,monospace" font-size="10.5" letter-spacing="1" fill="#7A2F12">E ESPORULAÇÃO</text>
+
+        <text x="646" y="290" font-family="Newsreader,serif" font-size="15.5" fill="#7A2F12">A MCP serve o jantar. O patógeno se multiplica.</text>
+        <rect x="646" y="300" width="150" height="22" rx="11" fill="#A6401A"/>
+        <text x="721" y="315" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" letter-spacing="1.4" fill="#F6E2D6">SUSCETIBILIDADE</text>
+
+        <!-- seta centro → direita -->
+        <path d="M586,185 L608,185" stroke="#A6401A" stroke-width="3" marker-end="url(#arwN)"/>
+
+        <!-- faixa inferior: onde atua a resistência vertical -->
+        <rect x="24" y="360" width="952" height="92" rx="4" fill="#FBFCFA" stroke="#C6D0C6"/>
+        <text x="46" y="386" font-family="IBM Plex Mono,monospace" font-size="10.5" letter-spacing="2" fill="#4A5A52">ONDE A RESISTÊNCIA VERTICAL ATUA EM CADA SISTEMA</text>
+        <g font-family="Newsreader,serif" font-size="14.5">
+          <circle cx="52" cy="414" r="6" fill="#1B6B57"/>
+          <text x="68" y="419" fill="#131C18">Biotrófico: gene R <tspan font-family="IBM Plex Mono,monospace" font-size="12.5">dominante</tspan> que <tspan font-weight="600">liga</tspan> a MCP no momento certo.</text>
+          <circle cx="52" cy="440" r="6" fill="#A6401A"/>
+          <text x="68" y="445" fill="#131C18">Necrotrófico: alelo <tspan font-family="IBM Plex Mono,monospace" font-size="12.5">recessivo/deletado</tspan> que <tspan font-weight="600">não deixa</tspan> a MCP ser ligada — ou enzima que destrói a toxina antes do gatilho.</text>
+        </g>
+      </svg>
+      <figcaption><b>Figura 2 — Díptico da inversão</b>O evento central é o mesmo nos dois hemisférios do diagrama. O que muda é a economia do patógeno: para o biotrófico, tecido morto é uma barreira; para o necrotrófico, é o próprio substrato alimentar. Toda a diferença de estratégia de melhoramento decorre desse único fato.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= PARTE 2 — NECROTRÓFICOS ================= -->
+<section class="tint-nec">
+  <div class="wrap">
+    <p class="eyebrow">Parte 2 · A MCP como porta de entrada <span class="gtag">NE+ × S_ → compatível</span></p>
+    <h2>O modelo gene-a-gene invertido, ou NETS</h2>
+    <p class="lead">Necrotrophic Effector-Triggered Susceptibility: o patógeno sequestra o sistema imunológico da planta para causar doença em vez de sofrer imunidade.</p>
+
+    <p>A sequência é reconhecível — e é justamente isso que a torna perigosa. <strong>(1)</strong> O fungo secreta um efetor necrotrófico específico (ToxA, SnTox1, Victorina) durante a colonização. <strong>(2)</strong> A planta suscetível possui um receptor dominante, frequentemente uma proteína com domínios NBS-LRR indistinguível de um receptor R clássico, codificado por um gene de suscetibilidade <span class="mono">S</span>. <strong>(3)</strong> O reconhecimento desencadeia a cascata de MCP e o surto oxidativo. <strong>(4)</strong> Em vez de conter o patógeno, as células mortas fornecem os nutrientes de que ele precisa para proliferar.</p>
+
+    <p>A resistência, no modelo invertido, é a planta que <strong>não possui o receptor funcional</strong> — genótipo recessivo <span class="mono">ss</span> ou deleção do gene. Sem o receptor, o tecido fica “cego” à toxina, a morte celular não é deflagrada e o patógeno não consegue estabelecer a lesão.</p>
+
+    <div class="callout warn">
+      <h4>O caso que fecha o argumento: victorina e o gene Pc-2/Vb em aveia</h4>
+      <p>Cultivares de aveia da linhagem Victoria carregavam <span class="mono">Pc-2</span>, um excelente gene de resistência à ferrugem-da-coroa (biotrófico). O mesmo locus — ou um gene inseparavelmente ligado a ele — conferia <em>suscetibilidade</em> total a <em>Cochliobolus victoriae</em> pela victorina. O epidemia de Victoria blight nos EUA nos anos 1940 destruiu a cultivar. Em <em>Arabidopsis</em>, o receptor da victorina foi identificado como LOV1, um NLR do tipo CC-NB-LRR que “guarda” a tiorredoxina TRX-h5. É a demonstração mais literal possível de que <strong>o mesmo gene é R para um estilo de vida e S para o outro</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4 ROTAS ================= -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Parte 3 · Arquitetura da resistência <span class="gtag">quatro rotas monogênicas</span></p>
+    <h2>A resistência vertical a necrotróficos existe — por quatro caminhos</h2>
+    <p class="lead">Nenhum deles é “ativar a HR”. Todos são formas de impedir, desarmar ou não perceber o gatilho de morte celular.</p>
+
+    <div class="cards">
+      <div class="card">
+        <span class="tag">Rota 01 · Ganho de função · dominante</span>
+        <h4>Inativação enzimática da toxina</h4>
+        <p>O patógeno produz uma Toxina Seletiva ao Hospedeiro (HST) para induzir a morte celular. O gene de resistência codifica uma enzima que degrada ou inativa quimicamente essa toxina específica.</p>
+        <div class="ex"><b>Hm1 em milho.</b> O gene dominante confere resistência total a <em>Cochliobolus carbonum</em> raça 1 codificando a HC-toxina redutase, dependente de NADPH. Sem toxina funcional, o fungo não coloniza. Foi o primeiro gene de resistência a doença clonado em plantas (1992).</div>
+      </div>
+
+      <div class="card">
+        <span class="tag">Rota 02 · Perda de função · recessiva</span>
+        <h4>Ausência do alvo / gene-a-gene invertido</h4>
+        <p>Se o receptor de suscetibilidade não existe, o efetor necrotrófico não tem a quem se anunciar. Mutação, silenciamento ou deleção do gene S.</p>
+        <div class="ex"><b>tsn1/tsn1 em trigo.</b> O alelo funcional <span class="mono">Tsn1</span> reconhece a toxina ToxA de <em>Parastagonospora nodorum</em> e dispara a morte celular. A linhagem resistente é a que carrega o alelo mutado ou ausente: o tecido fica cego à toxina e o necrotrófico não encontra alimento.</div>
+      </div>
+
+      <div class="card">
+        <span class="tag">Rota 03 · Inibição proteica</span>
+        <h4>Bloqueio de enzimas de degradação da parede</h4>
+        <p>Necrotróficos secretam CWDEs para lisar as células. Genes de inibidores de alta afinidade neutralizam essas enzimas antes que destruam o tecido.</p>
+        <div class="ex"><b>PGIPs.</b> Variantes específicas de proteínas inibidoras de poligalacturonases inativam endopoligalacturonases fúngicas de <em>Botrytis</em> e <em>Sclerotinia</em>. Reconhecimento proteína-a-proteína com especificidade de alelo — porém o efeito de campo costuma ser <em>parcial</em>, não tudo-ou-nada.</div>
+      </div>
+
+      <div class="card">
+        <span class="tag">Rota 04 · Controle redox</span>
+        <h4>Supressão do sequestro da MCP</h4>
+        <p>Alguns necrotróficos não usam toxina direta: alteram o estado de oxidação da célula para forçar o suicídio celular. A resistência limpa o sinal antes que a cascata dispare.</p>
+        <div class="ex"><b>Ácido oxálico em <em>Sclerotinia sclerotiorum</em>.</b> Genes que codificam oxalato oxidase (germinas), proteases ou reguladores que removem o excesso de ROS induzido pela infecção impedem a deflagração da apoptose. Transgênicos com oxalato oxidase reduzem o mofo-branco em soja e girassol.</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <h4>Nuance técnica que vale registrar na ata</h4>
+      <p>Nem toda HST mata por MCP. A HC-toxina, por exemplo, age como <strong>inibidora de histona-desacetilases</strong>, suprimindo a resposta de defesa do hospedeiro em vez de disparar diretamente a morte celular — e ainda assim a resistência vem por detoxificação, não por HR. A regra “contra necrotrófico não se ativa morte celular” permanece; o motivo bioquímico varia caso a caso.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TABELA COMPARATIVA ================= -->
+<section class="tint-card">
+  <div class="wrap">
+    <p class="eyebrow">Quadro 1 · Síntese comparativa <span class="gtag">critério a critério</span></p>
+    <h2>O que exatamente se inverte</h2>
+
+    <div class="tablewrap">
+      <table class="data">
+        <thead>
+          <tr><th style="width:22%">Critério</th><th style="width:39%">Contra biotróficos</th><th style="width:39%">Contra necrotróficos</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Modelo predominante</b></td>
+            <td><span class="pill b">Gene-a-Gene clássico (Flor)</span><br>R + Avr → ETI</td>
+            <td><span class="pill n">Gene-a-Gene invertido (NETS)</span><br>NE + S → MCP explorada · ou detoxificação</td>
+          </tr>
+          <tr>
+            <td><b>Papel da morte celular</b></td>
+            <td>Barreira de defesa — bloqueia o patógeno</td>
+            <td>Fator de suscetibilidade — alimenta o patógeno</td>
+          </tr>
+          <tr>
+            <td><b>Ação do gene de resistência</b></td>
+            <td>Ativa a MCP via receptor NBS-LRR</td>
+            <td>Neutraliza a toxina <em>ou</em> é alelo mutado/ausente que impede a morte celular</td>
+          </tr>
+          <tr>
+            <td><b>Natureza genética comum</b></td>
+            <td><span class="pill b">Dominante</span> (ativação de defesa)</td>
+            <td><span class="pill n">Dominante</span> (detoxificação) ou <span class="pill n">Recessiva</span> (insensibilidade)</td>
+          </tr>
+          <tr>
+            <td><b>Molécula do patógeno</b></td>
+            <td>Efetor de avirulência (Avr)</td>
+            <td>Efetor necrotrófico (NE) ou toxina seletiva ao hospedeiro (HST)</td>
+          </tr>
+          <tr>
+            <td><b>Sinalização hormonal dominante</b></td>
+            <td>Ácido salicílico (SA)</td>
+            <td>Jasmonato / etileno (JA-ET) — antagonismo com SA</td>
+          </tr>
+          <tr>
+            <td><b>Fenótipo desejável em campo</b></td>
+            <td>Fleck necrótico rápido e delimitado</td>
+            <td><span class="pill h">Ausência de necrose</span> — folha sem reação</td>
+          </tr>
+          <tr>
+            <td><b>Como o patógeno supera</b></td>
+            <td>Perde ou muta o gene Avr — evolutivamente barato</td>
+            <td>Precisa trocar de efetor ou adquirir novo NE (frequentemente por transferência horizontal)</td>
+          </tr>
+          <tr>
+            <td><b>Estratégia de melhoramento</b></td>
+            <td>Piramidar genes R; rotação de fontes; misturas varietais</td>
+            <td>Eliminar genes S do germoplasma; introduzir detoxificadores; resistência quantitativa</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EVIDÊNCIA / CASOS ================= -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Parte 4 · Base experimental <span class="gtag">casos documentados</span></p>
+    <h2>A evidência que sustenta a inversão</h2>
+    <p class="lead">Três linhas independentes convergem: genética de populações, biologia molecular do receptor e experimentos de ganho/perda de morte celular.</p>
+
+    <div class="tablewrap">
+      <table class="data">
+        <thead>
+          <tr><th style="width:20%">Sistema</th><th style="width:16%">Efetor / toxina</th><th style="width:18%">Gene do hospedeiro</th><th style="width:12%">Herança da resistência</th><th style="width:34%">O que o caso demonstra</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Milho ×<br><em>Cochliobolus carbonum</em> raça 1</b></td>
+            <td>HC-toxina</td>
+            <td><span class="mono">Hm1</span> — HC-toxina redutase</td>
+            <td><span class="pill b">Dominante</span></td>
+            <td>Resistência vertical sem HR: a defesa é <em>química</em>, destrói a toxina. Primeiro gene R clonado em plantas.</td>
+          </tr>
+          <tr>
+            <td><b>Aveia ×<br><em>Cochliobolus victoriae</em></b></td>
+            <td>Victorina</td>
+            <td><span class="mono">Vb</span> ligado a <span class="mono">Pc-2</span>; LOV1 (NLR) em <em>Arabidopsis</em></td>
+            <td><span class="pill n">Recessiva</span></td>
+            <td>Um NLR autêntico executando MCP e produzindo doença. Gene R contra ferrugem = gene S contra necrotrófico.</td>
+          </tr>
+          <tr>
+            <td><b>Trigo ×<br><em>Parastagonospora nodorum</em></b></td>
+            <td>SnToxA</td>
+            <td><span class="mono">Tsn1</span> — domínios S/TKP, NB e LRR</td>
+            <td><span class="pill n">Recessiva</span> (<span class="mono">tsn1</span>)</td>
+            <td>Receptor com arquitetura de gene R medindo suscetibilidade. ToxA foi transferido horizontalmente para <em>Pyrenophora tritici-repentis</em> por volta de 1941.</td>
+          </tr>
+          <tr>
+            <td><b>Trigo ×<br><em>P. nodorum</em></b></td>
+            <td>SnTox1</td>
+            <td><span class="mono">Snn1</span> — quinase associada à parede (WAK)</td>
+            <td><span class="pill n">Recessiva</span></td>
+            <td>Nem todo gene S é NLR: receptores de superfície também podem ser sequestrados para disparar MCP.</td>
+          </tr>
+          <tr>
+            <td><b>Maçã, pera e citros ×<br><em>Alternaria alternata</em></b></td>
+            <td>AM-, AK-, ACT-toxinas</td>
+            <td>Locus de sensibilidade à toxina</td>
+            <td><span class="pill n">Recessiva</span></td>
+            <td>Suscetibilidade herdada como caráter dominante monogênico em fruteiras — resistência = perder o alelo sensível.</td>
+          </tr>
+          <tr>
+            <td><b><em>Arabidopsis</em> / fumo ×<br><em>Botrytis</em>, <em>Sclerotinia</em></b></td>
+            <td>—</td>
+            <td>Transgenes antiapoptóticos (Bcl-2, Ced-9); mutantes <span class="mono">lsd1</span></td>
+            <td><span class="pill h">Experimental</span></td>
+            <td>Prova causal: bloquear a MCP confere resistência a necrotróficos; mutantes com morte celular espontânea ficam <em>mais</em> doentes.</td>
+          </tr>
+          <tr>
+            <td><b>Cevada ×<br>oídio vs. manchas foliares</b></td>
+            <td>—</td>
+            <td><span class="mono">mlo</span> (recessivo)</td>
+            <td><span class="pill h">Efeito duplo</span></td>
+            <td><span class="mono">mlo</span> dá resistência ampla e durável ao biotrófico <em>Blumeria</em>, mas aumenta a suscetibilidade a necrotróficos por senescência/morte celular precoce. O trade-off é real e mensurável.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GRÁFICO 1 ================= -->
+<section class="tint-card">
+  <div class="wrap">
+    <p class="eyebrow">Figura 3 · Peso do fenômeno <span class="gtag">interações NE × gene S</span></p>
+    <h2>Quanto da doença um único par efetor-receptor explica</h2>
+    <p class="lead">Em populações de mapeamento de trigo × <em>P. nodorum</em>, interações individuais NE–S respondem por frações substanciais da variação fenotípica. Não é um detalhe molecular: é o determinante principal do resultado em campo.</p>
+
+    <figure>
+      <svg viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gráfico de faixas mostrando a porcentagem da variação fenotípica explicada por interações efetor-gene de suscetibilidade">
+        <!-- grid -->
+        <g stroke="#C6D0C6" stroke-width="1">
+          <line x1="230" y1="52" x2="230" y2="252"/>
+          <line x1="322" y1="52" x2="322" y2="252" stroke-dasharray="3 5"/>
+          <line x1="414" y1="52" x2="414" y2="252" stroke-dasharray="3 5"/>
+          <line x1="506" y1="52" x2="506" y2="252" stroke-dasharray="3 5"/>
+          <line x1="598" y1="52" x2="598" y2="252" stroke-dasharray="3 5"/>
+          <line x1="690" y1="52" x2="690" y2="252" stroke-dasharray="3 5"/>
+        </g>
+        <g font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#4A5A52" text-anchor="middle">
+          <text x="230" y="270">0%</text><text x="322" y="270">20%</text><text x="414" y="270">40%</text>
+          <text x="506" y="270">60%</text><text x="598" y="270">80%</text><text x="690" y="270">100%</text>
+        </g>
+        <text x="460" y="294" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" letter-spacing="1.6" fill="#4A5A52">VARIAÇÃO FENOTÍPICA EXPLICADA PELA INTERAÇÃO</text>
+
+        <text x="20" y="34" font-family="IBM Plex Mono,monospace" font-size="10.5" letter-spacing="1.8" fill="#4A5A52">PAR EFETOR × RECEPTOR DE SUSCETIBILIDADE</text>
+
+        <!-- barra 1: SnToxA x Tsn1  18-95 -->
+        <text x="20" y="86" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="14" fill="#131C18">SnToxA × Tsn1</text>
+        <text x="20" y="102" font-family="Newsreader,serif" font-size="12" fill="#4A5A52">receptor tipo NBS-LRR</text>
+        <rect x="313" y="70" width="354" height="26" rx="3" fill="#A6401A"/>
+        <text x="303" y="88" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="11.5" fill="#A6401A">18%</text>
+        <text x="676" y="88" font-family="IBM Plex Mono,monospace" font-size="11.5" fill="#A6401A">95%</text>
+
+        <!-- barra 2: SnTox1 x Snn1  18-58 -->
+        <text x="20" y="146" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="14" fill="#131C18">SnTox1 × Snn1</text>
+        <text x="20" y="162" font-family="Newsreader,serif" font-size="12" fill="#4A5A52">quinase de parede (WAK)</text>
+        <rect x="313" y="130" width="184" height="26" rx="3" fill="#C4661F"/>
+        <text x="303" y="148" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="11.5" fill="#C4661F">18%</text>
+        <text x="507" y="148" font-family="IBM Plex Mono,monospace" font-size="11.5" fill="#C4661F">58%</text>
+
+        <!-- barra 3: SnTox3 x Snn3 13-43 -->
+        <text x="20" y="206" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="14" fill="#131C18">SnTox3 × Snn3</text>
+        <text x="20" y="222" font-family="Newsreader,serif" font-size="12" fill="#4A5A52">locus de sensibilidade</text>
+        <rect x="290" y="190" width="138" height="26" rx="3" fill="#DFA326"/>
+        <text x="280" y="208" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="11.5" fill="#8A6210">13%</text>
+        <text x="438" y="208" font-family="IBM Plex Mono,monospace" font-size="11.5" fill="#8A6210">43%</text>
+
+        <!-- nota qualitativa -->
+        <rect x="20" y="306" width="680" height="0.8" fill="#C6D0C6"/>
+      </svg>
+      <figcaption><b>Figura 3 — Efeito quantitativo dos pares NE–S</b>Faixas aproximadas relatadas em populações de mapeamento de trigo; o valor exato depende do isolado, do estádio fenológico (plântula vs. planta adulta) e da população avaliada. Interações como <span class="mono">Hm1</span> × HC-toxina e Victorina × <span class="mono">Vb</span> não aparecem aqui porque são <em>qualitativas</em> — o efeito é tudo-ou-nada, não fracionário. Leitura gerencial: em trigo, o somatório de vários pares NE–S determina a maior parte da severidade; cada gene S removido é um ganho aditivo mensurável.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= NUANCES ================= -->
+<section class="tint-bio">
+  <div class="wrap">
+    <p class="eyebrow">Parte 5 · Onde a regra tem bordas <span class="gtag">honestidade técnica</span></p>
+    <h2>Quatro ressalvas que impedem uma conclusão simplista</h2>
+
+    <ul class="clean">
+      <li><b>Hemibiotróficos ocupam os dois mundos.</b> <em>Leptosphaeria maculans</em>, <em>Magnaporthe</em>, <em>Colletotrichum</em> e <em>Zymoseptoria</em> começam biotróficos e terminam necrotróficos. Genes R clássicos (<span class="mono">Rlm</span>, <span class="mono">Pi</span>) funcionam porque agem na <em>janela biotrófica inicial</em>. Se a HR ocorre tarde, ela deixa de proteger e passa a favorecer. O parâmetro crítico não é “se”, é “quando”.</li>
+      <li><b>MCP contida ainda pode limitar.</b> Morte celular rápida, restrita e acompanhada de reforço de parede pode confinar lesões. O que alimenta o necrotrófico é a MCP <em>difusa e propagada</em>. Genes de autofagia (<span class="mono">ATG</span>) restringem a propagação da morte celular; mutantes <span class="mono">atg</span> ficam mais suscetíveis a <em>Botrytis</em> e <em>Alternaria</em>.</li>
+      <li><b>Resistência a necrotróficos é majoritariamente quantitativa.</b> A componente vertical descrita aqui é real, mas convive com resistência poligênica via JA/ET, fitoalexinas (camalexina), lignificação e detoxificação geral. Não se deve prometer imunidade monogênica onde há um mosaico de QTLs.</li>
+      <li><b>PGIP é caso de fronteira.</b> A especificidade inibidor-poligalacturonase é do tipo gene-a-gene em nível de proteína, mas o efeito fenotípico costuma ser <em>parcial</em>. Classificá-lo como resistência vertical plena, como fazem alguns materiais didáticos, superestima o que se entrega em campo.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= GRÁFICO 2 — DURABILIDADE ================= -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Figura 4 · Horizonte de durabilidade <span class="gtag">projeção conceitual</span></p>
+    <h2>Piramidar R gasta; remover S acumula</h2>
+    <p class="lead">A resistência gene-a-gene clássica depende de um único locus dominante. O plantio em larga escala de uma cultivar com o mesmo gene R exerce forte pressão de seleção: mutantes que alteram ou deletam o Avr deixam de ser reconhecidos e superam a resistência em poucas safras. A remoção de genes S não oferece esse atalho ao patógeno.</p>
+
+    <figure>
+      <svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gráfico de linhas comparando a queda da eficácia de um gene R vertical ao longo de dez safras com a estabilidade da eliminação de genes de suscetibilidade">
+        <!-- eixos -->
+        <line x1="80" y1="60" x2="80" y2="300" stroke="#131C18" stroke-width="1.5"/>
+        <line x1="80" y1="300" x2="660" y2="300" stroke="#131C18" stroke-width="1.5"/>
+        <g stroke="#C6D0C6" stroke-width="1" stroke-dasharray="3 6">
+          <line x1="80" y1="72" x2="660" y2="72"/><line x1="80" y1="132" x2="660" y2="132"/>
+          <line x1="80" y1="192" x2="660" y2="192"/><line x1="80" y1="252" x2="660" y2="252"/>
+        </g>
+        <g font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#4A5A52" text-anchor="end">
+          <text x="70" y="76">95</text><text x="70" y="136">70</text><text x="70" y="196">45</text><text x="70" y="256">20</text><text x="70" y="304">0</text>
+        </g>
+        <text transform="rotate(-90 26 200)" x="26" y="200" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" letter-spacing="1.4" fill="#4A5A52">CONTROLE DA DOENÇA (%)</text>
+        <g font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#4A5A52" text-anchor="middle">
+          <text x="80" y="320">0</text><text x="192" y="320">2</text><text x="304" y="320">4</text>
+          <text x="416" y="320">6</text><text x="528" y="320">8</text><text x="640" y="320">10</text>
+        </g>
+        <text x="370" y="344" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" letter-spacing="1.6" fill="#4A5A52">SAFRAS APÓS ADOÇÃO EM LARGA ESCALA</text>
+
+        <!-- linha gene R (boom and bust) -->
+        <polyline points="80,72 136,72 192,89 248,156 304,228 360,257 416,264 472,266 528,266 584,269 640,269"
+                  fill="none" stroke="#A6401A" stroke-width="3.5" stroke-linejoin="round"/>
+        <g fill="#A6401A">
+          <circle cx="80" cy="72" r="4.5"/><circle cx="192" cy="89" r="4.5"/><circle cx="248" cy="156" r="4.5"/>
+          <circle cx="304" cy="228" r="4.5"/><circle cx="416" cy="264" r="4.5"/><circle cx="640" cy="269" r="4.5"/>
+        </g>
+
+        <!-- linha remoção de S -->
+        <polyline points="80,137 136,132 192,134 248,130 304,132 360,127 416,132 472,130 528,132 584,134 640,132"
+                  fill="none" stroke="#1B6B57" stroke-width="3.5" stroke-linejoin="round"/>
+        <g fill="#1B6B57">
+          <circle cx="80" cy="137" r="4.5"/><circle cx="248" cy="130" r="4.5"/><circle cx="416" cy="132" r="4.5"/><circle cx="640" cy="132" r="4.5"/>
+        </g>
+
+        <!-- anotação quebra -->
+        <line x1="276" y1="96" x2="276" y2="196" stroke="#8A6210" stroke-width="1.2" stroke-dasharray="4 4"/>
+        <rect x="212" y="76" width="128" height="20" rx="3" fill="#FBF0D6" stroke="#DFA326"/>
+        <text x="276" y="90" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing=".8" fill="#8A6210">MUTAÇÃO NO Avr</text>
+
+        <!-- legendas -->
+        <rect x="360" y="196" width="292" height="46" rx="3" fill="#F6E2D6" stroke="#A6401A" stroke-width="1"/>
+        <text x="374" y="215" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="13" fill="#7A2F12">Gene R vertical isolado</text>
+        <text x="374" y="233" font-family="Newsreader,serif" font-size="12.5" fill="#7A2F12">colapso em 3–5 safras · ciclo boom-and-bust</text>
+
+        <rect x="96" y="152" width="252" height="46" rx="3" fill="#DCEAE3" stroke="#1B6B57" stroke-width="1"/>
+        <text x="110" y="171" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="13" fill="#12463A">Eliminação de genes S</text>
+        <text x="110" y="189" font-family="Newsreader,serif" font-size="12.5" fill="#12463A">patamar estável · ganho aditivo por gene</text>
+
+        <text x="80" y="366" font-family="Newsreader,serif" font-style="italic" font-size="12.5" fill="#4A5A52">Curvas esquemáticas, ilustrativas do comportamento típico — não representam um ensaio específico.</text>
+      </svg>
+      <figcaption><b>Figura 4 — Comparação conceitual de durabilidade</b>A curva vermelha reproduz o padrão histórico de “quebra” de resistência vertical clássica. A curva verde representa o comportamento esperado da eliminação de genes de suscetibilidade: teto de controle mais baixo, porém estável, porque o patógeno não tem a rota barata de simplesmente perder um gene. A ressalva: o necrotrófico pode adquirir <em>outro</em> efetor — inclusive por transferência horizontal, como ocorreu com ToxA — e por isso a remoção de S deve ser feita em conjunto, não gene a gene.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= IMPLICAÇÕES GERENCIAIS ================= -->
+<section class="tint-card">
+  <div class="wrap">
+    <p class="eyebrow">Parte 6 · Recomendações <span class="gtag">o que fazer com isso</span></p>
+    <h2>Implicações operacionais para o programa</h2>
+
+    <div class="road">
+      <div class="step">
+        <div class="when">Imediato</div>
+        <div>
+          <h4>Separar os protocolos de fenotipagem por estilo de vida do patógeno</h4>
+          <p>Uma mesma nota de necrose foliar significa coisas opostas conforme o patógeno. Padronizar escalas distintas evita que a triagem para ferrugem selecione, de carona, sensibilidade a manchas necrotróficas.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="when">Imediato</div>
+        <div>
+          <h4>Genotipar o germoplasma para genes S conhecidos</h4>
+          <p>Marcadores para <span class="mono">Tsn1</span>, <span class="mono">Snn1</span>, <span class="mono">Snn3</span> e loci de sensibilidade equivalentes na cultura de interesse. O objetivo da seleção assistida aqui é <em>excluir</em> o alelo funcional, não incorporá-lo.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="when">Curto prazo</div>
+        <div>
+          <h4>Caracterizar a população do patógeno quanto aos efetores</h4>
+          <p>Remover um gene S só entrega ganho se o efetor correspondente for frequente na população local. Levantamento de frequência de <span class="mono">ToxA</span>, <span class="mono">Tox1</span> e <span class="mono">Tox3</span> nos isolados define a ordem de prioridade.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="when">Médio prazo</div>
+        <div>
+          <h4>Auditar genes R já piramidados quanto a efeito colateral</h4>
+          <p>O precedente <span class="mono">Pc-2</span>/victorina em aveia e o efeito de <span class="mono">mlo</span> em cevada mostram que um gene excelente contra biotrófico pode ser passivo contra necrotrófico. Testar cada fonte de resistência contra o espectro completo de patógenos da cultura.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="when">Médio prazo</div>
+        <div>
+          <h4>Combinar rotas em vez de escolher uma</h4>
+          <p>Insensibilidade recessiva (remoção de S) + detoxificação dominante (tipo <span class="mono">Hm1</span>) + resistência quantitativa de parede e JA/ET. Arquiteturas mistas resistem melhor à troca de efetor pelo patógeno.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="when">Contínuo</div>
+        <div>
+          <h4>Vigiar transferência horizontal de efetores</h4>
+          <p>O episódio ToxA — transferido de <em>P. nodorum</em> para <em>P. tritici-repentis</em> — mostra que um gene S pode se tornar relevante para um patógeno que antes não o explorava. Monitoramento molecular é parte do custo de manter a estratégia funcionando.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout gold">
+      <h4>Resposta final, em uma frase</h4>
+      <p>A Morte Celular Programada é o <strong>motor</strong> da resistência vertical contra biotróficos e o <strong>alvo a ser desligado</strong> na resistência vertical contra necrotróficos: nos dois casos ela é o ponto de decisão da interação, mas com o sinal invertido — e é por isso que “ativar defesa” e “resistir” deixam de ser sinônimos quando o patógeno se alimenta de tecido morto.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REFERÊNCIAS ================= -->
+<section class="refs">
+  <div class="wrap">
+    <p class="eyebrow" style="color:#8FB3A4"><span style="color:#8FB3A4">Fontes</span></p>
+    <h2>Base documental e literatura de apoio</h2>
+    <p style="color:#C8D9CD;max-width:70ch">Os quatro documentos anexos fornecem o arcabouço conceitual (teoria gene-a-gene, matriz de Flor, modelo NETS e as quatro rotas de resistência vertical a necrotróficos). As referências abaixo correspondem aos trabalhos primários que sustentam os exemplos citados neles.</p>
+    <ol>
+      <li><em>Documentos base do relatório:</em> “Teoria Gene-a-gene”; “Teoria Gene-a-gene invertido contra Necrotróficos”; “Resistência Vertical (RV) contra Patógenos Necrotróficos”; “Combinação gênica compatível e incompatível para a doença”.</li>
+      <li>Flor, H. H. — Estudos sobre a herança da patogenicidade em <em>Melampsora lini</em> e formulação da hipótese gene-a-gene (déc. 1940–1950).</li>
+      <li>Van der Plank, J. E. — <em>Plant Diseases: Epidemics and Control</em>; conceitos de resistência vertical e horizontal.</li>
+      <li>Johal, G. S. &amp; Briggs, S. P. — Clonagem de <span class="mono">Hm1</span>, codificador da HC-toxina redutase, em milho. <em>Science</em>, 1992.</li>
+      <li>Lorang, J. M. et al. — Victorina e o locus <span class="mono">Pc-2</span>/<span class="mono">Vb</span>; identificação de LOV1 como NLR responsável pela suscetibilidade. <em>Science</em>, 2007 e 2012.</li>
+      <li>Friesen, T. L. et al. — Transferência horizontal de <span class="mono">ToxA</span> de <em>Parastagonospora nodorum</em> para <em>Pyrenophora tritici-repentis</em>. <em>Nature Genetics</em>, 2006.</li>
+      <li>Faris, J. D. et al. — Clonagem de <span class="mono">Tsn1</span>, proteína com domínios S/TKP-NB-LRR mediadora da sensibilidade a ToxA. <em>PNAS</em>, 2010.</li>
+      <li>Shi, G. et al. — <span class="mono">Snn1</span> como quinase associada à parede celular reconhecendo SnTox1. <em>Science Advances</em>, 2016.</li>
+      <li>Oliver, R. P., Friesen, T. L., Faris, J. D. &amp; Solomon, P. S. — <em>Parastagonospora nodorum</em> como modelo de suscetibilidade desencadeada por efetor necrotrófico. <em>Annual Review of Phytopathology</em>.</li>
+      <li>Govrin, E. M. &amp; Levine, A. — A resposta de hipersensibilidade facilita a infecção pelo necrotrófico <em>Botrytis cinerea</em>. <em>Current Biology</em>, 2000.</li>
+      <li>Dickman, M. B. et al. — Expressão de genes antiapoptóticos animais conferindo resistência a patógenos necrotróficos em plantas. <em>PNAS</em>, 2001.</li>
+      <li>Williams, B., Kabbage, M., Kim, H.-J., Britt, R. &amp; Dickman, M. B. — Papel do ácido oxálico de <em>Sclerotinia sclerotiorum</em> na supressão do surto oxidativo e indução de MCP. <em>PLoS Pathogens</em>, 2011.</li>
+      <li>De Lorenzo, G., D'Ovidio, R. &amp; Cervone, F. — Proteínas inibidoras de poligalacturonases (PGIPs) na defesa vegetal. <em>Annual Review of Phytopathology</em>.</li>
+      <li>Jones, J. D. G. &amp; Dangl, J. L. — O modelo em ziguezague da imunidade vegetal (PTI/ETI). <em>Nature</em>, 2006.</li>
+      <li>Glazebrook, J. — Contraste entre respostas de defesa a biotróficos e necrotróficos; antagonismo SA × JA/ET. <em>Annual Review of Phytopathology</em>, 2005.</li>
+      <li>Lai, Z. et al. — Autofagia e restrição da propagação da morte celular na resistência a necrotróficos. <em>The Plant Journal</em>, 2011.</li>
+      <li>Wolter, M. et al. e literatura subsequente — <span class="mono">mlo</span>: resistência ampla a oídio com aumento de suscetibilidade a necrotróficos.</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>RELATÓRIO GERENCIAL · MCP NA RESISTÊNCIA VERTICAL</span>
+    <span>ELABORADO A PARTIR DOS QUATRO DOCUMENTOS ANEXOS + LITERATURA PRIMÁRIA</span>
+  </div>
+</footer>
+
+</body>
+</html>
